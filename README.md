@@ -20,3 +20,11 @@ Test: https://patricia-digital-studio.github.io/wyldwood-pins/test-pin.png
 - Never rename or delete a file until its pin is live: Pinterest pulls the image from this URL, and a broken link fails the pin.
 - Old months can be cleared out once all their pins are live (Pinterest keeps its own copy).
 - `.nojekyll` stays in the root so GitHub Pages serves files as-is.
+
+## Batch workflow
+
+1. **Master** = Claude Sheet "Pinterest Pin Schedule Dec 2026", tab `Master` (https://claude.ai/artifact/Teiod6oAYybAjoVGueAjv1). Every pin lives there, old and new, with tracking columns (Pin URL, Impressions, Saves, Outbound clicks, Last checked).
+2. New pins are added as rows with Status **Draft**. Image file = the file name in this repo (with `.png`); Media URL fills itself from Publish date + Image file.
+3. Images are pushed to `<YYYY-MM>/` here. When a row is complete and its image is live, Status → **Ready**.
+4. Export: read the Master rows to JSON, run `python3 -I scripts/export_csv.py rows.json pinterest-YYYY-MM-DD.csv`. Only **Ready** rows go in. Publish time defaults to 18:00 UTC (`--time HH:MM` to change).
+5. Upload the CSV in Pinterest: Settings → Bulk create Pins. Then Status → **Scheduled**.
